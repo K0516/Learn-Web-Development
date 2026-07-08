@@ -1,0 +1,94 @@
+/* ==========================================================================
+   Design Tokens — Forever Living | East Africa Distributor Storefront
+   Brand palette stays faithful to Forever Living's official identity:
+   deep aloe green + gold accent + clean white. Do not desaturate.
+   ========================================================================== */
+
+:root {
+  /* ---- Brand colors (Forever Living identity) ---- */
+  --fl-green-900: #063d24;
+  --fl-green-800: #0a5232;
+  --fl-green-700: #0f6b40;
+  --fl-green-600: #16824e;
+  --fl-green-500: #1f9b5c;
+  --fl-green-100: #e6f3ec;
+  --fl-green-50: #f4faf7;
+
+  --fl-gold-700: #a37a1f;
+  --fl-gold-600: #c79a34;
+  --fl-gold-500: #d8ae4e;
+  --fl-gold-400: #e6c473;
+  --fl-gold-100: #faf3e1;
+
+  --fl-white: #ffffff;
+  --fl-cream: #fbfaf6;
+  --fl-ink-900: #16211c;
+  --fl-ink-700: #33403a;
+  --fl-ink-500: #5c6b64;
+  --fl-ink-300: #93a29b;
+  --fl-line: #e3e8e4;
+
+  /* ---- Semantic aliases ---- */
+  --color-bg: var(--fl-cream);
+  --color-surface: var(--fl-white);
+  --color-primary: var(--fl-green-700);
+  --color-primary-dark: var(--fl-green-900);
+  --color-accent: var(--fl-gold-600);
+  --color-text: var(--fl-ink-900);
+  --color-text-muted: var(--fl-ink-500);
+  --color-border: var(--fl-line);
+  --color-success: var(--fl-green-600);
+  --color-danger: #b3402f;
+
+  /* ---- Typography ---- */
+  --font-display: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --fs-display-xl: clamp(2.6rem, 5vw + 1rem, 5rem);
+  --fs-display-lg: clamp(2.1rem, 3.4vw + 1rem, 3.4rem);
+  --fs-display-md: clamp(1.7rem, 2.4vw + 1rem, 2.4rem);
+  --fs-display-sm: clamp(1.4rem, 1.6vw + 1rem, 1.8rem);
+  --fs-body-lg: 1.15rem;
+  --fs-body: 1rem;
+  --fs-body-sm: 0.875rem;
+  --fs-eyebrow: 0.8rem;
+
+  /* ---- Spacing scale ---- */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 6rem;
+  --space-3xl: 9rem;
+
+  --container-max: 1280px;
+  --container-pad: clamp(1.25rem, 4vw, 3rem);
+
+  /* ---- Radius / elevation ---- */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 2px 8px rgba(6, 61, 36, 0.06);
+  --shadow-md: 0 12px 32px -8px rgba(6, 61, 36, 0.16);
+  --shadow-lg: 0 30px 60px -20px rgba(6, 61, 36, 0.28);
+  --shadow-gold: 0 10px 30px -10px rgba(199, 154, 52, 0.4);
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 180ms;
+  --dur-base: 320ms;
+  --dur-slow: 600ms;
+
+  /* ---- Glass ---- */
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.4);
+  --glass-blur: 18px;
+
+  --header-h: 84px;
+}

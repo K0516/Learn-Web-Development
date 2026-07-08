@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Testimonials | Forever Living East Africa</title>
+  <meta name="description" content="Real stories from Forever Living customers across Kenya, Uganda, Tanzania, Rwanda and beyond — weight management, skincare and wellness results." />
+  <meta name="theme-color" content="#0a5232" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/variables.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main" class="page-enter">
+    <header class="page-hero">
+      <div class="container page-hero__inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Testimonials</span></nav>
+        <span class="eyebrow">Customer Stories</span>
+        <h1>Loved Across East Africa</h1>
+        <p>Real feedback from real customers — filter by the journey that matters most to you.</p>
+      </div>
+    </header>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="stat-strip" data-reveal-group>
+          <div class="stat" data-reveal="fade"><strong>500+</strong><span>Customers Served</span></div>
+          <div class="stat" data-reveal="fade"><strong>4.9/5</strong><span>Average Rating</span></div>
+          <div class="stat" data-reveal="fade"><strong>6</strong><span>Countries Reached</span></div>
+          <div class="stat" data-reveal="fade"><strong>100%</strong><span>Authentic Products</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filter-tabs" id="testimonialTabs" style="margin-bottom:var(--space-lg); justify-content:center;"></div>
+        <div class="grid grid--3" id="testimonialGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" style="background:var(--fl-green-50);">
+      <div class="container">
+        <div class="cta-banner" data-reveal="scale">
+          <span class="eyebrow" style="color:var(--fl-gold-400);">Share Your Story</span>
+          <h2>Had A Great Experience?</h2>
+          <p>I'd love to feature your results — send me your story and photos on WhatsApp.</p>
+          <div class="btn-row">
+            <a class="btn btn-gold" id="submitTestimonialCta" href="#">Submit Your Testimonial</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/templates.js" defer></script>
+  <script src="assets/js/layout.js" defer></script>
+  <script src="assets/js/image-fallback.js" defer></script>
+  <script src="assets/js/reveal.js" defer></script>
+  <script src="assets/js/faq.js" defer></script>
+  <script src="assets/js/cart.js" defer></script>
+  <script src="assets/js/pages/testimonials.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("submitTestimonialCta").href = whatsappLink("Hi! I'd love to share my Forever Living success story with you.");
+    });
+  </script>
+</body>
+</html>

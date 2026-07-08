@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sonya Skincare &amp; Color Cosmetics Collection | Forever Living East Africa</title>
+  <meta name="description" content="Shop the Sonya Collection — skincare-infused color cosmetics including Sonya Skin Care System, primer, concealer and more. Authentic Forever Living products across East Africa." />
+  <meta name="theme-color" content="#0a5232" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/variables.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main" class="page-enter">
+    <header class="page-hero">
+      <div class="container page-hero__inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Sonya Collection</span></nav>
+        <span class="eyebrow">Skincare Meets Color</span>
+        <h1>The Sonya Collection</h1>
+        <p>Skincare-infused color cosmetics designed to enhance, not mask, your natural glow — every shade built on a foundation of aloe vera care.</p>
+        <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:var(--space-md);">
+          <a class="btn btn-gold" href="#productGrid">Shop Sonya</a>
+          <a class="btn btn-ghost-light" href="infinite-anti-aging.html">Pair With Infinite</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Skin type guide -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Find Your Fit</span>
+          <h2>Which Sonya Routine Is Right For You?</h2>
+        </div>
+        <div class="grid grid--3" data-reveal-group>
+          <div class="glass-panel" style="padding:var(--space-lg); text-align:center;" data-reveal="fade">
+            <h3 style="font-size:1.15rem;">Dry / Sensitive</h3>
+            <p class="lede" style="font-size:.9rem;">Start with Sonya Cleanser and Daily Moisturizer for gentle, lasting hydration.</p>
+          </div>
+          <div class="glass-panel" style="padding:var(--space-lg); text-align:center;" data-reveal="fade">
+            <h3 style="font-size:1.15rem;">Combination / Normal</h3>
+            <p class="lede" style="font-size:.9rem;">The full Sonya Skin Care System balances every zone of your face.</p>
+          </div>
+          <div class="glass-panel" style="padding:var(--space-lg); text-align:center;" data-reveal="fade">
+            <h3 style="font-size:1.15rem;">Makeup Lovers</h3>
+            <p class="lede" style="font-size:.9rem;">Layer the Radiance Primer and Correcting Concealer over your skincare for a flawless finish.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background:var(--fl-green-50);">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Shop The Collection</span>
+          <h2>Sonya Skincare &amp; Color Cosmetics</h2>
+        </div>
+        <div id="productGrid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Real Results</span>
+          <h2>What Our Customers Say</h2>
+        </div>
+        <div class="grid grid--3" id="relatedTestimonials"></div>
+      </div>
+    </section>
+
+    <section class="section" style="background:var(--fl-green-50);">
+      <div class="container split">
+        <div>
+          <span class="eyebrow">Questions</span>
+          <h2>Sonya Collection FAQ</h2>
+        </div>
+        <div id="pageFaq"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner" data-reveal="scale">
+          <span class="eyebrow" style="color:var(--fl-gold-400);">Glow Naturally</span>
+          <h2>Discover Your Sonya Routine</h2>
+          <p>Message me to find the perfect Sonya combination for your skin tone and type.</p>
+          <div class="btn-row">
+            <a class="btn btn-gold" href="#productGrid">Shop Sonya</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/templates.js" defer></script>
+  <script src="assets/js/layout.js" defer></script>
+  <script src="assets/js/image-fallback.js" defer></script>
+  <script src="assets/js/reveal.js" defer></script>
+  <script src="assets/js/faq.js" defer></script>
+  <script src="assets/js/cart.js" defer></script>
+  <script>
+    window.PAGE_CATEGORY = "sonya-collection";
+  </script>
+  <script src="assets/js/pages/category.js" defer></script>
+</body>
+</html>
