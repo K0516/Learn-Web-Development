@@ -15,14 +15,14 @@ function renderHeader() {
   const active = currentFile();
 
   mount.innerHTML = `
+    <div class="promo-bar">
+      100% Genuine Forever Living Products &middot; Delivered across East Africa &middot;
+      <a href="${whatsappLink("Hi! I'd like to know more about Forever Living products.")}" target="_blank" rel="noopener">Order on WhatsApp</a>
+    </div>
     <header class="site-header" id="siteHeader">
       <div class="site-header__inner">
         <a href="index.html" class="brand" aria-label="${SITE.businessName} home">
-          <span class="brand__mark" aria-hidden="true">FL</span>
-          <span>
-            Forever Living
-            <span class="brand__text-sub">East Africa</span>
-          </span>
+          <img class="brand__logo" src="assets/logo/forever-logo.svg" width="163" height="48" alt="Forever — East Africa distributor" />
         </a>
 
         <nav class="main-nav" aria-label="Primary">
@@ -77,7 +77,7 @@ function renderFooter() {
         <div class="footer-grid">
           <div class="footer-brand">
             <div class="brand" style="color:#fff;">
-              <span class="brand__mark" aria-hidden="true">FL</span>
+              <img class="brand__logo brand__logo--mark" src="assets/logo/forever-logo-mark.svg" width="44" height="44" alt="" aria-hidden="true" />
               <span>Forever Living<span class="brand__text-sub">East Africa</span></span>
             </div>
             <p>${SITE.tagline} Independently owned and operated by ${SITE.distributorName}.</p>

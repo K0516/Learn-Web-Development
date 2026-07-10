@@ -58,6 +58,28 @@ function productCard(product) {
   `;
 }
 
+/** One full-width hero slide, themed to its product line's colour. */
+function heroSlide(slide, isActive) {
+  const showText = slide.overlayText !== false;
+  const cta = showText
+    ? `
+        <span class="eyebrow">${slide.eyebrow}</span>
+        <h1>${slide.title}${slide.accent ? ` <em>${slide.accent}</em>` : ""}</h1>
+        ${slide.text ? `<p>${slide.text}</p>` : ""}
+        <div class="hero-slide__cta">
+          <a class="btn btn-gold" href="${slide.ctaHref}">${slide.ctaLabel}</a>
+          ${slide.secondaryLabel ? `<a class="btn btn-ghost-light" href="${slide.secondaryHref}">${slide.secondaryLabel}</a>` : ""}
+        </div>`
+    : "";
+  return `
+    <div class="hero-slide${isActive ? " is-active" : ""}" data-theme="${slide.theme}" style="--slide-image:url('${slide.image}')">
+      <div class="hero-slide__bg"></div>
+      <div class="hero-slide__scrim"></div>
+      <div class="hero-slide__content">${cta}</div>
+    </div>
+  `;
+}
+
 /** One slide in the ingredients / natural-sources slideshow (About section). */
 function ingredientSlide(ingredient, isActive) {
   return `

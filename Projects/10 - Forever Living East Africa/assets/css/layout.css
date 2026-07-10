@@ -2,6 +2,40 @@
    Layout — header, footer, nav, grids, WhatsApp float button
    ========================================================================== */
 
+/* ---- Promo bar (signature Forever yellow) ---- */
+.promo-bar {
+  background: var(--fl-yellow);
+  color: #1c1600;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 0.5rem var(--container-pad);
+}
+
+.promo-bar a {
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ---- Logo ---- */
+.brand__logo {
+  height: var(--logo-h);
+  width: auto;
+  display: block;
+}
+
+.brand__logo--mark {
+  height: 42px;
+}
+
+@media (max-width: 600px) {
+  .brand__logo {
+    height: 38px;
+  }
+}
+
 /* ---- Header ---- */
 .site-header {
   position: sticky;

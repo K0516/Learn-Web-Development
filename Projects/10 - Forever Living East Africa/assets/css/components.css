@@ -109,7 +109,8 @@
 .hero-slide__bg {
   position: absolute;
   inset: 0;
-  background-color: var(--fl-green-800);
+  background-color: var(--slide-fallback, var(--fl-green-800));
+  background-image: var(--slide-image, none);
   background-size: cover;
   background-position: center;
   transform: scale(1.08);
@@ -123,7 +124,57 @@
 .hero-slide__scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(100deg, rgba(6, 41, 26, 0.82) 0%, rgba(6, 41, 26, 0.55) 45%, rgba(6, 41, 26, 0.25) 100%);
+  background: var(--slide-scrim, linear-gradient(100deg, rgba(6, 41, 26, 0.82) 0%, rgba(6, 41, 26, 0.55) 45%, rgba(6, 41, 26, 0.25) 100%));
+}
+
+/* Per-slide product-color theming. Each product line keeps its authentic
+   identity: rich purples, vibrant greens, true ocean blue, warm gold. The
+   accent colours the eyebrow + highlighted headline word; the scrim + fallback
+   tint the slide (so even without a photo it reads as the right product). */
+.hero-slide {
+  --slide-accent: var(--fl-gold-400);
+}
+.hero-slide[data-theme="gold"] {
+  --slide-accent: #e6c473;
+  --slide-fallback: var(--fl-gold-700);
+  --slide-scrim: linear-gradient(100deg, rgba(60, 42, 6, 0.78), rgba(60, 42, 6, 0.28) 55%, rgba(60, 42, 6, 0.12));
+}
+.hero-slide[data-theme="yellow"] {
+  --slide-accent: #ffd666;
+  --slide-fallback: var(--fl-yellow-600);
+  --slide-scrim: linear-gradient(100deg, rgba(70, 52, 6, 0.72), rgba(70, 52, 6, 0.22) 55%, rgba(70, 52, 6, 0.08));
+}
+.hero-slide[data-theme="purple"] {
+  --slide-accent: var(--fl-purple-soft);
+  --slide-fallback: var(--fl-purple);
+  --slide-scrim: linear-gradient(100deg, rgba(43, 16, 64, 0.82), rgba(43, 16, 64, 0.32) 55%, rgba(43, 16, 64, 0.14));
+}
+.hero-slide[data-theme="lime"] {
+  --slide-accent: var(--fl-lime-soft);
+  --slide-fallback: var(--fl-lime);
+  --slide-scrim: linear-gradient(100deg, rgba(34, 58, 10, 0.78), rgba(34, 58, 10, 0.28) 55%, rgba(34, 58, 10, 0.12));
+}
+.hero-slide[data-theme="aloe"] {
+  --slide-accent: var(--fl-aloe-soft);
+  --slide-fallback: var(--fl-aloe);
+  --slide-scrim: linear-gradient(100deg, rgba(30, 52, 20, 0.8), rgba(30, 52, 20, 0.3) 55%, rgba(30, 52, 20, 0.12));
+}
+.hero-slide[data-theme="blue"] {
+  --slide-accent: var(--fl-blue-soft);
+  --slide-fallback: var(--fl-blue);
+  --slide-scrim: linear-gradient(100deg, rgba(10, 40, 66, 0.8), rgba(10, 40, 66, 0.3) 55%, rgba(10, 40, 66, 0.12));
+}
+
+.hero-slide h1 em {
+  color: var(--slide-accent);
+  font-style: normal;
+}
+
+.hero-slide__content .eyebrow {
+  color: var(--slide-accent);
+}
+.hero-slide__content .eyebrow::before {
+  background: var(--slide-accent);
 }
 
 .hero-slide__content {
@@ -236,7 +287,12 @@
   overflow: hidden;
   color: #fff;
   padding-block: var(--space-2xl) var(--space-xl);
-  background: linear-gradient(120deg, var(--fl-green-900), var(--fl-green-700));
+  /* Optional photography sits behind a dark gradient (set per page via
+     --page-hero-image); the gradient guarantees text stays readable. */
+  background-color: var(--fl-green-900);
+  background-image: linear-gradient(120deg, rgba(6, 61, 36, 0.92), rgba(15, 107, 64, 0.72)), var(--page-hero-image, none);
+  background-size: cover;
+  background-position: center;
 }
 
 .page-hero::after {

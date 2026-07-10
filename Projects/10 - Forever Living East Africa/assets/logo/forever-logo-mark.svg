@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  PLACEHOLDER eagle mark (icon only) — original generic silhouette used as a
+  stand-in for the official Forever Living eagle. Gold fill reads well on dark
+  backgrounds (footer). Replace with the official mark to update everywhere.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Forever eagle">
+  <defs>
+    <linearGradient id="flGoldMark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e6c473"/>
+      <stop offset="0.5" stop-color="#d8ae4e"/>
+      <stop offset="1" stop-color="#c79a34"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#flGoldMark)" d="M60 14 C63 19 63 25 66 30 C78 20 96 20 114 27 C99 32 87 38 78 47 C88 46 98 49 106 55 C94 55 83 56 74 61 C72 72 68 83 60 99 C52 83 48 72 46 61 C37 56 26 55 14 55 C22 49 32 46 42 47 C33 38 21 32 6 27 C24 20 42 20 54 30 C57 25 57 19 60 14 Z"/>
+</svg>

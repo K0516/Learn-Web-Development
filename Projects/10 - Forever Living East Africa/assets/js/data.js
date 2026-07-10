@@ -413,6 +413,100 @@ const COLLECTIONS = [
 ];
 
 /**
+ * Home hero slideshow. Each slide is themed to its product line's authentic
+ * colour (`theme`) and points `image` at a file in assets/headers/ (see
+ * assets/headers/README.md for which uploaded slide maps to which file).
+ * `accent` is the highlighted last phrase of the headline. Set
+ * `overlayText: false` for any slide whose photo already has baked-in text.
+ */
+const HERO_SLIDES = [
+  {
+    theme: "gold",
+    image: "assets/headers/hero-aloe-drinks.jpg",
+    eyebrow: "Aloe Drinking Gels",
+    title: "Nourish. Hydrate.",
+    accent: "Feel Alive.",
+    text: "Pure aloe, powerful nutrients — delicious ways to support digestion, immunity and everyday wellness.",
+    ctaLabel: "Discover the Goodness",
+    ctaHref: "aloe-drinks.html",
+    secondaryLabel: "Shop All",
+    secondaryHref: "#shop",
+  },
+  {
+    theme: "purple",
+    image: "assets/headers/hero-weight-management.jpg",
+    eyebrow: "C9 &amp; F15 · Weight Management",
+    title: "Look Better.",
+    accent: "Feel Better.",
+    text: "Nutritional cleansing and weight management, designed to help you transform — one step at a time.",
+    ctaLabel: "Explore the Programme",
+    ctaHref: "weight-management.html",
+    secondaryLabel: "Read Reviews",
+    secondaryHref: "#reviews",
+  },
+  {
+    theme: "gold",
+    image: "assets/headers/hero-aloe-vera-gel.jpg",
+    eyebrow: "Forever Aloe Vera Gel",
+    title: "Nature's Power.",
+    accent: "Pure Results.",
+    text: "Rich in nutrients and deeply nourishing — 99.3% pure inner-leaf aloe to support your wellness every day.",
+    ctaLabel: "Discover the Benefits",
+    ctaHref: "aloe-drinks.html",
+    secondaryLabel: "Our Story",
+    secondaryHref: "#about",
+  },
+  {
+    theme: "yellow",
+    image: "assets/headers/hero-forever-bags.jpg",
+    eyebrow: "Welcome to Forever",
+    title: "Live Better.",
+    accent: "Feel Forever.",
+    text: "Pure aloe. Real science. Meaningful results. Genuine Forever Living products, delivered across East Africa.",
+    ctaLabel: "Shop Now",
+    ctaHref: "#shop",
+    secondaryLabel: "About Us",
+    secondaryHref: "about.html",
+  },
+  {
+    theme: "aloe",
+    image: "assets/headers/hero-sonya.jpg",
+    eyebrow: "Sonya by Forever",
+    title: "Nourish. Refresh.",
+    accent: "Glow.",
+    text: "Skincare-infused essentials that cleanse, calm and reveal your natural radiance.",
+    ctaLabel: "Shop Sonya",
+    ctaHref: "sonya-collection.html",
+    secondaryLabel: "All Skincare",
+    secondaryHref: "skincare.html",
+  },
+  {
+    theme: "purple",
+    image: "assets/headers/hero-infinite.jpg",
+    eyebrow: "Infinite by Forever",
+    title: "Timeless Skin.",
+    accent: "Infinite Radiance.",
+    text: "Advanced anti-aging skincare — firm, brighten and restore with a luxurious daily ritual.",
+    ctaLabel: "Discover Infinite",
+    ctaHref: "infinite-anti-aging.html",
+    secondaryLabel: "Read Reviews",
+    secondaryHref: "#reviews",
+  },
+  {
+    theme: "blue",
+    image: "assets/headers/hero-marine-collagen.jpg",
+    eyebrow: "Forever Marine Collagen",
+    title: "Beauty,",
+    accent: "From Within.",
+    text: "With vitamin C, biotin and zinc — nourish your skin from the inside out.",
+    ctaLabel: "Shop Wellness",
+    ctaHref: "wellness.html",
+    secondaryLabel: "Learn More",
+    secondaryHref: "#shop",
+  },
+];
+
+/**
  * Ingredients / natural sources shown in the About section's left-hand
  * slideshow. Placeholder copy — refine wording later. Images go in
  * assets/images/ingredients/ (see assets/images/README.md).

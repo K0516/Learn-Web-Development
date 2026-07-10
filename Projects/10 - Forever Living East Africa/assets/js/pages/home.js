@@ -6,6 +6,14 @@
  */
 
 document.addEventListener("DOMContentLoaded", () => {
+  // Section 1 — Hero slideshow (data-driven, product-colour themed)
+  const heroTrack = document.getElementById("heroSlides");
+  if (heroTrack) {
+    heroTrack.innerHTML = HERO_SLIDES.map((s, i) => heroSlide(s, i === 0)).join("");
+    const heroEl = document.querySelector(".hero-slideshow");
+    if (heroEl) initSlideshow(heroEl);
+  }
+
   // Section 2 — About: ingredients slideshow (left column)
   const ingWrap = document.getElementById("ingredientSlides");
   if (ingWrap) {
