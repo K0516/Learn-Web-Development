@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forever Living Products — East Africa | Aloe Vera, Skincare &amp; Wellness</title>
+  <meta name="description" content="Premium, authentic Forever Living Products in East Africa — aloe vera drinks, Clean 9 &amp; Fit 15, Sonya and Infinite skincare, and daily wellness. Delivered across Kenya, Uganda, Tanzania, Rwanda and beyond." />
+  <meta name="theme-color" content="#0a5232" />
+  <meta property="og:title" content="Forever Living Products — East Africa" />
+  <meta property="og:description" content="Authentic Forever Living aloe vera, skincare, weight management and wellness products, delivered across East Africa." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/variables.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/sections.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main" class="page-enter">
+
+    <!-- ===================================================================
+         SECTION 1 — Hero Banner (full-width auto slideshow)
+         Each slide will eventually feature a best-selling combo pack.
+         ==================================================================== -->
+    <section class="hero-slideshow" aria-label="Featured collections">
+      <!-- Slides are rendered from HERO_SLIDES (assets/js/data.js) by home.js -->
+      <div id="heroSlides"></div>
+
+      <div class="hero-arrows">
+        <button class="hero-arrow" data-slide="prev" aria-label="Previous slide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <button class="hero-arrow" data-slide="next" aria-label="Next slide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+      <div class="hero-controls">
+        <div class="hero-dots" role="tablist" aria-label="Slide selector"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 2 — About Forever Living (2 columns)
+         Left: ingredients slideshow  |  Right: company story
+         ==================================================================== -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="split">
+          <!-- LEFT: ingredients / natural sources slideshow -->
+          <div class="ingredient-slideshow" id="ingredientSlideshow" aria-label="Natural ingredients" data-reveal="scale">
+            <div id="ingredientSlides"></div>
+            <div class="ingredient-controls">
+              <div class="ingredient-dots" role="tablist" aria-label="Ingredient selector"></div>
+              <div class="ingredient-arrows">
+                <button type="button" data-ing-slide="prev" aria-label="Previous ingredient">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg>
+                </button>
+                <button type="button" data-ing-slide="next" aria-label="Next ingredient">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: company story (placeholder copy — refine later) -->
+          <div class="about-story" data-reveal="fade">
+            <span class="eyebrow">About Forever Living</span>
+            <h2>Nature's Best, Perfected by Science</h2>
+            <p class="lede">Forever Living is a global wellness company built around one remarkable plant — aloe vera. From plantation to bottle, we control every step to bring you products of uncompromising quality.</p>
+            <p class="lede">With aloe plantations, world-class manufacturing and rigorous quality control, our natural products are trusted by millions of people in more than 160 countries — and now, delivered to your door across East Africa.</p>
+            <div class="about-highlights">
+              <span class="badge">Aloe Vera Based</span>
+              <span class="badge">Global Wellness Company</span>
+              <span class="badge">Founded in Texas</span>
+              <span class="badge">Aloe Plantations</span>
+              <span class="badge">Manufacturing in Arizona</span>
+              <span class="badge">Quality Controlled</span>
+              <span class="badge">Sustainability Focused</span>
+            </div>
+            <div class="about-stats">
+              <div class="stat"><strong>1978</strong><span>Trusted Since</span></div>
+              <div class="stat"><strong>160+</strong><span>Countries</span></div>
+              <div class="stat"><strong>Millions</strong><span>Of Customers</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 3 — Shop by Category
+         ==================================================================== -->
+    <section class="section" id="shop" style="background:var(--fl-green-50);">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Explore Our Collections</span>
+          <h2>Shop by Category</h2>
+          <p class="lede" style="margin-inline:auto;">Thoughtfully grouped so you can find exactly what your wellness routine needs.</p>
+        </div>
+        <div class="shop-toolbar">
+          <p style="color:var(--color-text-muted); font-weight:600;">Browse curated collections below</p>
+          <!-- Future: link to a dedicated all-products page -->
+          <a class="btn btn-primary" href="#shopCategories">View All Products</a>
+        </div>
+        <div id="shopCategories"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 4 — Reviews
+         ==================================================================== -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Customer Stories</span>
+          <h2>Loved Across East Africa</h2>
+        </div>
+        <div class="grid grid--3" id="testimonialsPreview"></div>
+        <div class="text-center" style="margin-top:var(--space-lg);">
+          <a class="btn btn-outline" href="testimonials.html">Read All Reviews</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 5 — Frequently Asked Questions
+         ==================================================================== -->
+    <section class="section" id="faq" style="background:var(--fl-green-50);">
+      <div class="container">
+        <div class="split">
+          <div>
+            <span class="eyebrow">Good To Know</span>
+            <h2>Frequently Asked Questions</h2>
+            <p class="lede">Everything you need to know about ordering, delivery and product authenticity.</p>
+            <a class="btn btn-outline" style="margin-top:var(--space-md);" href="contact.html">Still Have Questions?</a>
+          </div>
+          <div id="faqPreview"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 6 — Newsletter
+         ==================================================================== -->
+    <section class="section" id="newsletter">
+      <div class="container">
+        <div class="newsletter" data-reveal="scale">
+          <span class="eyebrow" style="color:var(--fl-gold-400);">Stay In The Loop</span>
+          <h2>Join Our Wellness Community</h2>
+          <p>Be the first to hear about new products, seasonal offers and simple wellness tips — straight to your inbox.</p>
+          <form class="newsletter-form" id="newsletterForm" novalidate>
+            <div class="field">
+              <label class="visually-hidden" for="nl-name">Your name</label>
+              <input type="text" id="nl-name" name="name" placeholder="Your name" autocomplete="name" />
+              <span class="error-msg">Please enter your name.</span>
+            </div>
+            <div class="field">
+              <label class="visually-hidden" for="nl-email">Email address</label>
+              <input type="email" id="nl-email" name="email" placeholder="you@example.com" autocomplete="email" />
+              <span class="error-msg">Please enter a valid email.</span>
+            </div>
+            <button type="submit" class="btn btn-gold">Subscribe</button>
+          </form>
+          <p class="newsletter-note" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 7 — Contact
+         ==================================================================== -->
+    <section class="section" id="contact" style="background:var(--fl-green-50);">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Get In Touch</span>
+          <h2>We'd Love To Hear From You</h2>
+        </div>
+        <div class="split">
+          <div data-reveal="fade">
+            <div class="contact-grid" id="contactCards"></div>
+            <div class="contact-social" aria-label="Social media">
+              <a id="contactInstagram" href="#" target="_blank" rel="noopener" aria-label="Instagram"></a>
+              <a id="contactFacebook" href="#" target="_blank" rel="noopener" aria-label="Facebook"></a>
+              <a id="contactWhatsapp" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"></a>
+            </div>
+          </div>
+          <!-- Map placeholder — swap for an embedded map iframe later -->
+          <div class="map-placeholder" data-reveal="scale" role="img" aria-label="Map location coming soon">
+            <div>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Map coming soon</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SECTION 8 — Footer (rendered by layout.js from data.js) -->
+  <div id="site-footer"></div>
+
+  <!-- Core data + reusable components -->
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/templates.js" defer></script>
+  <script src="assets/js/layout.js" defer></script>
+  <!-- Behaviours -->
+  <script src="assets/js/image-fallback.js" defer></script>
+  <script src="assets/js/reveal.js" defer></script>
+  <script src="assets/js/faq.js" defer></script>
+  <script src="assets/js/cart.js" defer></script>
+  <script src="assets/js/slideshow.js" defer></script>
+  <script src="assets/js/enhancements.js" defer></script>
+  <!-- Page controller -->
+  <script src="assets/js/pages/home.js" defer></script>
+  <script>
+    // Wire the contact section's social icons from SITE (data.js).
+    document.addEventListener("DOMContentLoaded", () => {
+      const ig = document.getElementById("contactInstagram");
+      const fb = document.getElementById("contactFacebook");
+      const wa = document.getElementById("contactWhatsapp");
+      if (ig) { ig.href = SITE.instagram; ig.innerHTML = icon("instagram"); }
+      if (fb) { fb.href = SITE.facebook; fb.innerHTML = icon("facebook"); }
+      if (wa) { wa.href = whatsappLink("Hi! I'd like to know more about Forever Living products."); wa.innerHTML = icon("whatsapp"); }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infinite by Forever — Anti-Aging Skincare | Forever Living East Africa</title>
+  <meta name="description" content="Discover Infinite by Forever — advanced anti-aging skincare with Infinite Restoring Crème, Illuminating Serum and Eye Serum. Authentic products, delivered across East Africa." />
+  <meta name="theme-color" content="#0a5232" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/variables.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main" class="page-enter">
+    <header class="page-hero" style="--page-hero-image:url('assets/headers/hero-infinite.jpg')">
+      <div class="container page-hero__inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Infinite Anti-Aging</span></nav>
+        <span class="eyebrow">Advanced Skincare Science</span>
+        <h1>Infinite by Forever</h1>
+        <p>A luxurious, results-driven anti-aging ritual — formulated to visibly firm, brighten and restore skin's natural radiance at every age.</p>
+        <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:var(--space-md);">
+          <a class="btn btn-gold" href="#productGrid">Shop Infinite</a>
+          <a class="btn btn-ghost-light" href="sonya-collection.html">Pair With Sonya</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Ingredient science -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">The Science</span>
+          <h2>Formulated To Perform</h2>
+          <p class="lede" style="margin-inline:auto;">Every Infinite formula is built around aloe vera and advanced peptide and antioxidant technology to support skin's natural renewal process.</p>
+        </div>
+        <div class="grid grid--3" data-reveal-group>
+          <div class="glass-panel" style="padding:var(--space-lg); text-align:center;" data-reveal="fade">
+            <h3 style="font-size:1.2rem;">Firms &amp; Lifts</h3>
+            <p class="lede" style="font-size:.9rem;">Supports collagen and elastin for visibly firmer-looking skin.</p>
+          </div>
+          <div class="glass-panel" style="padding:var(--space-lg); text-align:center;" data-reveal="fade">
+            <h3 style="font-size:1.2rem;">Brightens</h3>
+            <p class="lede" style="font-size:.9rem;">Evens tone and restores a healthy, luminous glow.</p>
+          </div>
+          <div class="glass-panel" style="padding:var(--space-lg); text-align:center;" data-reveal="fade">
+            <h3 style="font-size:1.2rem;">Hydrates Deeply</h3>
+            <p class="lede" style="font-size:.9rem;">Aloe vera base locks in long-lasting moisture.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background:var(--fl-green-50);">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Shop The Range</span>
+          <h2>Infinite Anti-Aging Collection</h2>
+        </div>
+        <div id="productGrid"></div>
+      </div>
+    </section>
+
+    <!-- Routine -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Your Daily Ritual</span>
+          <h2>The Infinite Routine</h2>
+        </div>
+        <div class="grid grid--4" data-reveal-group>
+          <div class="glass-panel" style="padding:var(--space-md); text-align:center;" data-reveal="fade"><span class="badge">1</span><h3 style="font-size:1rem; margin-top:.5rem;">Cleanse</h3><p class="lede" style="font-size:.85rem;">Infinite Cleanser</p></div>
+          <div class="glass-panel" style="padding:var(--space-md); text-align:center;" data-reveal="fade"><span class="badge">2</span><h3 style="font-size:1rem; margin-top:.5rem;">Treat</h3><p class="lede" style="font-size:.85rem;">Illuminating Serum</p></div>
+          <div class="glass-panel" style="padding:var(--space-md); text-align:center;" data-reveal="fade"><span class="badge">3</span><h3 style="font-size:1rem; margin-top:.5rem;">Eye Care</h3><p class="lede" style="font-size:.85rem;">Restoring Eye Serum</p></div>
+          <div class="glass-panel" style="padding:var(--space-md); text-align:center;" data-reveal="fade"><span class="badge">4</span><h3 style="font-size:1rem; margin-top:.5rem;">Restore</h3><p class="lede" style="font-size:.85rem;">Infinite Restoring Crème</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background:var(--fl-green-50);">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Real Results</span>
+          <h2>What Our Customers Say</h2>
+        </div>
+        <div class="grid grid--3" id="relatedTestimonials"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split">
+        <div>
+          <span class="eyebrow">Questions</span>
+          <h2>Infinite Anti-Aging FAQ</h2>
+        </div>
+        <div id="pageFaq"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner" data-reveal="scale">
+          <span class="eyebrow" style="color:var(--fl-gold-400);">Age Gracefully</span>
+          <h2>Begin Your Infinite Ritual Today</h2>
+          <p>Message me for a routine tailored to your skin's needs.</p>
+          <div class="btn-row">
+            <a class="btn btn-gold" href="#productGrid">Shop Infinite</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/templates.js" defer></script>
+  <script src="assets/js/layout.js" defer></script>
+  <script src="assets/js/image-fallback.js" defer></script>
+  <script src="assets/js/reveal.js" defer></script>
+  <script src="assets/js/faq.js" defer></script>
+  <script src="assets/js/cart.js" defer></script>
+  <script>
+    window.PAGE_CATEGORY = "infinite-anti-aging";
+  </script>
+  <script src="assets/js/pages/category.js" defer></script>
+</body>
+</html>

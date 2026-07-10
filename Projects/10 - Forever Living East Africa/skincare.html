@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forever Living Skincare | Aloe-Powered Essentials | East Africa</title>
+  <meta name="description" content="Shop Forever Living's everyday skincare range — Aloe Scrub, Aloe Body Wash, Bright Toothgel, Moisturizing Lotion, Aloe Fleur de Jouvence and more. Authentic products delivered across East Africa." />
+  <meta name="theme-color" content="#0a5232" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/variables.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main" class="page-enter">
+    <header class="page-hero" style="--page-hero-image:url('assets/headers/hero-sonya.jpg')">
+      <div class="container page-hero__inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Skincare</span></nav>
+        <span class="eyebrow">Everyday Essentials</span>
+        <h1>Aloe-Powered Skincare, Every Day</h1>
+        <p>Simple, effective skincare built on the same 99.3% pure aloe vera gel in every Forever product — for a healthy glow you can maintain daily.</p>
+        <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:var(--space-md);">
+          <a class="btn btn-gold" href="#productGrid">Shop Skincare</a>
+          <a class="btn btn-ghost-light" href="sonya-collection.html">Try Sonya Instead</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Routine guide -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Build Your Routine</span>
+          <h2>Cleanse. Renew. Protect.</h2>
+        </div>
+        <div class="grid grid--3" data-reveal-group>
+          <div class="glass-panel" style="padding:var(--space-lg); text-align:center;" data-reveal="fade">
+            <span class="badge">Step 1</span>
+            <h3 style="margin-top:.75rem; font-size:1.25rem;">Cleanse</h3>
+            <p class="lede" style="font-size:.92rem;">Start with Forever Aloe Body Wash and Aloe Scrub to gently clear away impurities without stripping skin.</p>
+          </div>
+          <div class="glass-panel" style="padding:var(--space-lg); text-align:center;" data-reveal="fade">
+            <span class="badge">Step 2</span>
+            <h3 style="margin-top:.75rem; font-size:1.25rem;">Renew</h3>
+            <p class="lede" style="font-size:.92rem;">Follow with the Aloe Fleur de Jouvence set to firm and restore collagen and elastin.</p>
+          </div>
+          <div class="glass-panel" style="padding:var(--space-lg); text-align:center;" data-reveal="fade">
+            <span class="badge">Step 3</span>
+            <h3 style="margin-top:.75rem; font-size:1.25rem;">Protect</h3>
+            <p class="lede" style="font-size:.92rem;">Seal it all in with Forever Aloe Moisturizing Lotion, day and night.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background:var(--fl-green-50);">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Shop The Range</span>
+          <h2>Skincare Essentials</h2>
+        </div>
+        <div id="productGrid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Real Results</span>
+          <h2>What Our Customers Say</h2>
+        </div>
+        <div class="grid grid--3" id="relatedTestimonials"></div>
+      </div>
+    </section>
+
+    <section class="section" style="background:var(--fl-green-50);">
+      <div class="container split">
+        <div>
+          <span class="eyebrow">Questions</span>
+          <h2>Skincare FAQ</h2>
+        </div>
+        <div id="pageFaq"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner" data-reveal="scale">
+          <span class="eyebrow" style="color:var(--fl-gold-400);">Glow Starts Here</span>
+          <h2>Build Your Aloe Skincare Ritual</h2>
+          <p>Message me for a personalized routine based on your skin type and goals.</p>
+          <div class="btn-row">
+            <a class="btn btn-gold" href="#productGrid">Shop Skincare</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/templates.js" defer></script>
+  <script src="assets/js/layout.js" defer></script>
+  <script src="assets/js/image-fallback.js" defer></script>
+  <script src="assets/js/reveal.js" defer></script>
+  <script src="assets/js/faq.js" defer></script>
+  <script src="assets/js/cart.js" defer></script>
+  <script>
+    window.PAGE_CATEGORY = "skincare";
+  </script>
+  <script src="assets/js/pages/category.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | Forever Living East Africa</title>
+  <meta name="description" content="Get in touch with your Forever Living distributor in East Africa — WhatsApp, phone, email or the contact form below. Serving Kenya, Uganda, Tanzania, Rwanda and beyond." />
+  <meta name="theme-color" content="#0a5232" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/variables.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main" class="page-enter">
+    <header class="page-hero">
+      <div class="container page-hero__inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Contact</span></nav>
+        <span class="eyebrow">We'd Love To Hear From You</span>
+        <h1>Let's Talk Forever Living</h1>
+        <p>Have a question about a product, an order, or becoming a Forever Business Owner yourself? Reach out — I personally respond to every message.</p>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="container split">
+        <div data-reveal="fade">
+          <span class="eyebrow">Get In Touch</span>
+          <h2>Send A Message</h2>
+          <form id="contactForm" novalidate>
+            <div class="form-field">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" placeholder="Your name" required />
+              <span class="error-msg">Please enter your name.</span>
+            </div>
+            <div class="form-field">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required />
+              <span class="error-msg">Please enter a valid email.</span>
+            </div>
+            <div class="form-field">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="+254 7XX XXX XXX" required />
+              <span class="error-msg">Please enter a valid phone number.</span>
+            </div>
+            <div class="form-field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Tell me what you're looking for..." required></textarea>
+              <span class="error-msg">Tell us a little more — a few words is fine.</span>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Send via WhatsApp</button>
+            <p class="form-note" hidden>✓ Opening WhatsApp with your message — thank you!</p>
+          </form>
+        </div>
+
+        <div data-reveal="scale">
+          <div class="glass-panel" style="padding:var(--space-lg); margin-bottom:var(--space-md);">
+            <h3 style="font-size:1.2rem;">Quick Contact</h3>
+            <ul style="margin-top:var(--space-sm); display:flex; flex-direction:column; gap:.75rem;">
+              <li>📱 <strong>WhatsApp:</strong> <a id="waQuickLink" href="#">Chat now</a></li>
+              <li>📞 <strong>Phone:</strong> <a id="phoneQuickLink" href="#">+254 7XX XXX XXX</a></li>
+              <li>✉️ <strong>Email:</strong> <a id="emailQuickLink" href="#">hello@example.com</a></li>
+            </ul>
+          </div>
+          <div class="glass-panel" style="padding:var(--space-lg);">
+            <h3 style="font-size:1.2rem;">Service Area</h3>
+            <p class="lede">Delivering across:</p>
+            <div style="display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.75rem;" id="serviceAreaTags"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background:var(--fl-green-50);">
+      <div class="container split">
+        <div>
+          <span class="eyebrow">Good To Know</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div id="pageFaq"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/templates.js" defer></script>
+  <script src="assets/js/layout.js" defer></script>
+  <script src="assets/js/image-fallback.js" defer></script>
+  <script src="assets/js/reveal.js" defer></script>
+  <script src="assets/js/faq.js" defer></script>
+  <script src="assets/js/cart.js" defer></script>
+  <script src="assets/js/contact-form.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("waQuickLink").href = whatsappLink("Hi! I have a question about Forever Living products.");
+      document.getElementById("phoneQuickLink").href = `tel:${SITE.phoneDisplay.replace(/\s/g, "")}`;
+      document.getElementById("phoneQuickLink").textContent = SITE.phoneDisplay;
+      document.getElementById("emailQuickLink").href = `mailto:${SITE.email}`;
+      document.getElementById("emailQuickLink").textContent = SITE.email;
+      document.getElementById("serviceAreaTags").innerHTML = SITE.serviceArea
+        .map((c) => `<span class="badge">${c}</span>`)
+        .join("");
+      document.getElementById("pageFaq").innerHTML = faqList(FAQS);
+      document.dispatchEvent(new Event("app:content-updated"));
+    });
+  </script>
+</body>
+</html>
