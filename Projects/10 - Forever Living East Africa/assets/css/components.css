@@ -357,11 +357,113 @@
   transform: scale(1.06);
 }
 
+.product-card__media {
+  position: relative;
+}
+
 .product-card__body {
   padding: var(--space-md);
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  flex: 1;
+}
+
+.product-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+/* Wishlist heart — visual placeholder for a future saved-items feature. */
+.wishlist-btn {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--glass-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-sm);
+  color: var(--fl-ink-500);
+  transition: transform var(--dur-fast) var(--ease-out), color var(--dur-fast), background var(--dur-fast);
+}
+
+.wishlist-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.wishlist-btn:hover {
+  transform: scale(1.1);
+  color: var(--color-danger);
+}
+
+.wishlist-btn[aria-pressed="true"] {
+  color: var(--color-danger);
+}
+
+.wishlist-btn[aria-pressed="true"] svg {
+  fill: currentColor;
+  stroke: currentColor;
+}
+
+/* Promotional "Sale" flag — shown only when product.sale is set. */
+.sale-badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--fl-gold-500), var(--fl-gold-700));
+  color: var(--fl-green-900);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-gold);
+}
+
+.stock-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.stock-status::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-success);
+}
+
+.stock-status--low::before {
+  background: var(--fl-gold-600);
+}
+
+.stock-status--out::before {
+  background: var(--color-danger);
+}
+
+.product-card__actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+.product-card__actions .btn {
   flex: 1;
 }
 

@@ -1,29 +1,49 @@
-/** Home page: populates dynamic sections from data.js using shared templates. */
+/**
+ * Home page controller — renders every data-driven section from data.js
+ * using the shared template helpers, then wires up the ingredients
+ * slideshow. Each section is rendered independently so it can be edited
+ * or removed in isolation.
+ */
 
 document.addEventListener("DOMContentLoaded", () => {
-  const collectionsGrid = document.getElementById("collectionsGrid");
-  if (collectionsGrid) {
-    collectionsGrid.innerHTML = COLLECTIONS.map((c, i) =>
-      collectionCard(c.href, c.img, c.title, c.desc)
-    ).join("");
+  // Section 2 — About: ingredients slideshow (left column)
+  const ingWrap = document.getElementById("ingredientSlides");
+  if (ingWrap) {
+    ingWrap.innerHTML = INGREDIENTS.map((ing, i) => ingredientSlide(ing, i === 0)).join("");
+    const slideshow = document.getElementById("ingredientSlideshow");
+    if (slideshow) initIngredientSlideshow(slideshow);
   }
 
-  const c9Media = document.getElementById("c9SpotlightMedia");
-  if (c9Media) c9Media.innerHTML = mediaFrame("assets/images/products/weight-management/c9-kit.jpg", "Clean 9 (C9)");
-
-  const skinMedia = document.getElementById("skinSpotlightMedia");
-  if (skinMedia)
-    skinMedia.innerHTML = mediaFrame("assets/images/products/sonya-collection/sonya-skin-care-system.jpg", "Sonya Skin Care System");
-
-  const testimonialsPreview = document.getElementById("testimonialsPreview");
-  if (testimonialsPreview) {
-    testimonialsPreview.innerHTML = TESTIMONIALS.slice(0, 3).map(testimonialCard).join("");
+  // Section 3 — Shop by Category
+  const shop = document.getElementById("shopCategories");
+  if (shop) {
+    shop.innerHTML = SHOP_CATEGORIES.map(categoryGroup).join("");
   }
 
-  const faqPreview = document.getElementById("faqPreview");
-  if (faqPreview) {
-    faqPreview.innerHTML = faqList(FAQS.slice(0, 5));
+  // Section 4 — Reviews
+  const reviews = document.getElementById("testimonialsPreview");
+  if (reviews) {
+    reviews.innerHTML = TESTIMONIALS.slice(0, 3).map(testimonialCard).join("");
   }
 
+  // Section 5 — FAQ
+  const faq = document.getElementById("faqPreview");
+  if (faq) {
+    faq.innerHTML = faqList(FAQS);
+  }
+
+  // Section 7 — Contact info cards
+  const contact = document.getElementById("contactCards");
+  if (contact) {
+    contact.innerHTML = [
+      contactCard("phone", "Call / Text", SITE.phoneDisplay, `tel:${SITE.phoneDisplay.replace(/\s/g, "")}`),
+      contactCard("whatsapp", "WhatsApp", "Chat with us", whatsappLink("Hi! I'd like to know more about Forever Living products.")),
+      contactCard("mail", "Email", SITE.email, `mailto:${SITE.email}`),
+      contactCard("pin", "Location", SITE.location, ""),
+      contactCard("clock", "Business Hours", SITE.hours, ""),
+    ].join("");
+  }
+
+  // Let shared behaviours (scroll reveal + image fallbacks) pick up new DOM.
   document.dispatchEvent(new Event("app:content-updated"));
 });

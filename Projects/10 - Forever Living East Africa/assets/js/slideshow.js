@@ -1,22 +1,37 @@
 /**
- * Accessible autoplay hero slideshow: dots, prev/next arrows, keyboard
- * support, pause on hover/focus, and respects prefers-reduced-motion.
+ * Reusable, accessible autoplay slideshow.
+ *
+ * initSlideshow(root, config) drives any container that holds a set of
+ * slide elements plus (optional) dot + arrow controls. It's used for both
+ * the full-width hero and the inline ingredients slideshow — only the
+ * selectors and timing differ. Features: dots, prev/next, keyboard focus
+ * pause, hover pause, touch swipe, and prefers-reduced-motion support.
  */
 
-function initSlideshow(root) {
-  const slides = Array.from(root.querySelectorAll(".hero-slide"));
-  const dotsWrap = root.querySelector(".hero-dots");
-  if (!slides.length) return;
+function initSlideshow(root, config) {
+  const cfg = Object.assign(
+    {
+      slideSelector: ".hero-slide",
+      dotsSelector: ".hero-dots",
+      prevSelector: '[data-slide="prev"]',
+      nextSelector: '[data-slide="next"]',
+      dotLabel: (i) => `Go to slide ${i + 1}`,
+      interval: 6500,
+    },
+    config || {}
+  );
 
-  let index = slides.findIndex((s) => s.classList.contains("is-active"));
-  if (index < 0) index = 0;
+  const slides = Array.from(root.querySelectorAll(cfg.slideSelector));
+  if (slides.length <= 1) return; // nothing to rotate
+
+  const dotsWrap = root.querySelector(cfg.dotsSelector);
+  let index = Math.max(0, slides.findIndex((s) => s.classList.contains("is-active")));
   let timer = null;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const interval = 6500;
 
   if (dotsWrap) {
     dotsWrap.innerHTML = slides
-      .map((_, i) => `<button aria-label="Go to slide ${i + 1}" class="${i === index ? "is-active" : ""}"></button>`)
+      .map((_, i) => `<button type="button" aria-label="${cfg.dotLabel(i)}" class="${i === index ? "is-active" : ""}"></button>`)
       .join("");
   }
   const dots = dotsWrap ? Array.from(dotsWrap.children) : [];
@@ -28,26 +43,21 @@ function initSlideshow(root) {
     slides[index].classList.add("is-active");
     dots[index]?.classList.add("is-active");
   }
-
-  function next() {
-    show(index + 1);
-  }
-  function prev() {
-    show(index - 1);
-  }
+  const next = () => show(index + 1);
+  const prev = () => show(index - 1);
 
   function start() {
     if (reduceMotion) return;
     stop();
-    timer = setInterval(next, interval);
+    timer = setInterval(next, cfg.interval);
   }
   function stop() {
     if (timer) clearInterval(timer);
   }
 
   dots.forEach((dot, i) => dot.addEventListener("click", () => (show(i), start())));
-  root.querySelector('[data-slide="next"]')?.addEventListener("click", () => (next(), start()));
-  root.querySelector('[data-slide="prev"]')?.addEventListener("click", () => (prev(), start()));
+  root.querySelector(cfg.nextSelector)?.addEventListener("click", () => (next(), start()));
+  root.querySelector(cfg.prevSelector)?.addEventListener("click", () => (prev(), start()));
 
   root.addEventListener("mouseenter", stop);
   root.addEventListener("mouseleave", start);
@@ -69,6 +79,20 @@ function initSlideshow(root) {
   start();
 }
 
+/** Convenience wrapper for the ingredients slideshow (About section). */
+function initIngredientSlideshow(root) {
+  initSlideshow(root, {
+    slideSelector: ".ingredient-slide",
+    dotsSelector: ".ingredient-dots",
+    prevSelector: '[data-ing-slide="prev"]',
+    nextSelector: '[data-ing-slide="next"]',
+    dotLabel: (i) => `Show ingredient ${i + 1}`,
+    interval: 4800,
+  });
+}
+
+// Auto-init any static hero slideshows present at load. (The ingredients
+// slideshow is injected dynamically, so home.js inits it after rendering.)
 document.addEventListener("DOMContentLoaded", () => {
-  document.querySelectorAll(".hero-slideshow").forEach(initSlideshow);
+  document.querySelectorAll(".hero-slideshow").forEach((el) => initSlideshow(el));
 });

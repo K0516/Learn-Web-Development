@@ -16,12 +16,30 @@ function mediaFrame(src, label, { eager = false } = {}) {
   `;
 }
 
+/**
+ * Reusable product card. Built to already support future commerce features
+ * with placeholder-friendly, data-driven flags:
+ *   product.badge  -> gold pill (e.g. "Best Seller")
+ *   product.sale   -> "Sale" badge over the image (future promotions)
+ *   product.stock  -> "in" | "low" | "out" (defaults to "in")
+ * The wishlist heart and Learn More are wired but intentionally lightweight
+ * for Phase 1 (wishlist is a visual toggle; Learn More opens a WhatsApp
+ * enquiry until dedicated product pages exist).
+ */
 function productCard(product) {
+  const stock = product.stock || "in";
+  const stockLabel = { in: "In stock", low: "Low stock", out: "Out of stock" }[stock] || "In stock";
   return `
     <article class="product-card" data-reveal="fade">
-      ${mediaFrame(product.img, product.name)}
+      <div class="product-card__media">
+        ${mediaFrame(product.img, product.name)}
+        ${product.sale ? `<span class="sale-badge">${product.sale}</span>` : ""}
+        <button class="wishlist-btn" data-wishlist="${product.id}" aria-pressed="false" aria-label="Save ${product.name} to your wishlist" title="Save to wishlist">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.2C.4 8.5 2 5 5.4 5c2 0 3.3 1.1 4.1 2.3l.5.8.5-.8C11.3 6.1 12.6 5 14.6 5 18 5 19.6 8.5 22 11.8 19.5 16.4 12 21 12 21Z"/></svg>
+        </button>
+      </div>
       <div class="product-card__body">
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:.5rem;">
+        <div class="product-card__meta">
           <span class="product-card__tag">${product.tag}</span>
           ${product.badge ? `<span class="badge badge-gold">${product.badge}</span>` : ""}
         </div>
@@ -29,11 +47,63 @@ function productCard(product) {
         <p class="product-card__desc">${product.desc}</p>
         <div class="product-card__footer">
           <span class="price">${formatPrice(product.price)} <small>approx.</small></span>
-          <button class="btn btn-primary btn-sm" data-add-to-cart="${product.id}">Add to Cart</button>
+          <span class="stock-status stock-status--${stock}">${stockLabel}</span>
+        </div>
+        <div class="product-card__actions">
+          <button class="btn btn-primary btn-sm" data-add-to-cart="${product.id}"${stock === "out" ? " disabled" : ""}>Add to Cart</button>
+          <a class="btn btn-outline btn-sm" href="${whatsappLink(`Hi! I'd like to learn more about ${product.name}.`)}" target="_blank" rel="noopener">Learn More</a>
         </div>
       </div>
     </article>
   `;
+}
+
+/** One slide in the ingredients / natural-sources slideshow (About section). */
+function ingredientSlide(ingredient, isActive) {
+  return `
+    <div class="ingredient-slide${isActive ? " is-active" : ""}">
+      <div class="ingredient-slide__bg" style="${ingredient.img ? `background-image:url('${ingredient.img}');` : ""}"></div>
+      <div class="ingredient-slide__scrim"></div>
+      <div class="ingredient-slide__body">
+        <span class="eyebrow">Natural Source</span>
+        <h3>${ingredient.title}</h3>
+        <p>${ingredient.text}</p>
+      </div>
+    </div>
+  `;
+}
+
+/** A "Shop by Category" group: heading row + a grid of product cards. */
+function categoryGroup(category) {
+  const products = category.productIds.map(findProductById).filter(Boolean);
+  return `
+    <div class="category-group" data-reveal="fade">
+      <div class="category-group__head">
+        <div>
+          <h3>${category.title}</h3>
+          <p>${category.desc}</p>
+        </div>
+        <a class="category-group__link" href="${category.href}">
+          Explore
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="grid grid--4">${products.map(productCard).join("")}</div>
+    </div>
+  `;
+}
+
+/** Small contact info card used in the on-page Contact section. */
+function contactCard(iconName, label, value, href) {
+  const inner = `
+    <span class="contact-card__icon">${icon(iconName)}</span>
+    <div>
+      <strong>${label}</strong>
+      <span>${value}</span>
+    </div>`;
+  return href
+    ? `<a class="contact-card" href="${href}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${inner}</a>`
+    : `<div class="contact-card">${inner}</div>`;
 }
 
 function productGrid(products, columns = 3) {

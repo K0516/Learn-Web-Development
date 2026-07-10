@@ -18,6 +18,9 @@ const SITE = {
   tiktok: "https://tiktok.com/",
   serviceArea: ["Kenya", "Uganda", "Tanzania", "Rwanda", "Ethiopia", "Zambia"],
   currency: "KES",
+  // TODO: replace with your real business details before launch.
+  location: "Nairobi, Kenya — serving all of East Africa",
+  hours: "Mon – Sat: 8:00am – 7:00pm EAT",
 };
 
 const NAV_LINKS = [
@@ -406,6 +409,81 @@ const COLLECTIONS = [
     desc: "Nutritional support for energy, joints & immunity.",
     href: "wellness.html",
     img: "assets/images/hero/collection-wellness.jpg",
+  },
+];
+
+/**
+ * Ingredients / natural sources shown in the About section's left-hand
+ * slideshow. Placeholder copy — refine wording later. Images go in
+ * assets/images/ingredients/ (see assets/images/README.md).
+ */
+const INGREDIENTS = [
+  {
+    title: "Aloe Vera",
+    text: "The heart of every Forever product — inner-leaf gel harvested and stabilized to protect its natural goodness.",
+    img: "assets/images/ingredients/aloe-vera.jpg",
+  },
+  {
+    title: "Bee Propolis",
+    text: "A natural resin gathered by bees, prized for its antioxidant and protective properties.",
+    img: "assets/images/ingredients/bee-propolis.jpg",
+  },
+  {
+    title: "Bee Honey",
+    text: "Pure, natural honey — a wholesome source of energy and everyday wellness.",
+    img: "assets/images/ingredients/bee-honey.jpg",
+  },
+  {
+    title: "Bee Pollen",
+    text: "Nutrient-dense pollen, rich in vitamins, minerals and amino acids straight from nature.",
+    img: "assets/images/ingredients/bee-pollen.jpg",
+  },
+  {
+    title: "Royal Jelly",
+    text: "The exclusive food of the queen bee — a naturally rich, nourishing superfood.",
+    img: "assets/images/ingredients/royal-jelly.jpg",
+  },
+  {
+    title: "Botanical Extracts",
+    text: "Carefully selected plants and botanicals that complement aloe for targeted wellness.",
+    img: "assets/images/ingredients/botanicals.jpg",
+  },
+  {
+    title: "Natural Wellness",
+    text: "Thoughtfully combined ingredients, formulated for balance, vitality and radiant health.",
+    img: "assets/images/ingredients/natural-wellness.jpg",
+  },
+];
+
+/**
+ * "Shop by Category" groupings for the home page. Each group references
+ * existing product IDs from PRODUCTS, so cards reuse a single source of
+ * product data. `href` points to the most relevant deep-dive page.
+ */
+const SHOP_CATEGORIES = [
+  {
+    title: "Nutritional Supplements",
+    desc: "Daily nutrition for energy, immunity and whole-body wellness.",
+    href: "wellness.html",
+    productIds: ["arctic-sea", "forever-daily", "multi-maca", "immublend"],
+  },
+  {
+    title: "Skincare",
+    desc: "Aloe-powered and advanced anti-aging skincare for radiant results.",
+    href: "skincare.html",
+    productIds: ["infinite-restoring-creme", "sonya-skin-care-system", "marine-mask", "aloe-scrub"],
+  },
+  {
+    title: "Personal Care",
+    desc: "Everyday essentials that care for you, naturally.",
+    href: "skincare.html",
+    productIds: ["aloe-body-wash", "bright-toothgel", "aloe-moisturizing-lotion", "aloe-vera-gel"],
+  },
+  {
+    title: "Combo Packs",
+    desc: "Curated collections designed to work beautifully together.",
+    href: "weight-management.html",
+    productIds: ["c9", "fit15", "sonya-skin-care-system", "aloe-fleur-de-jouvence"],
   },
 ];
 

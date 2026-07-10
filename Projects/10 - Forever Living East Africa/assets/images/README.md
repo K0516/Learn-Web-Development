@@ -89,6 +89,16 @@ Guidelines for all photos:
 - `b12-plus.jpg` — Forever B12 Plus
 - `forever-daily.jpg` — Forever Daily
 
+## Ingredients (`ingredients/`) — Home "About" slideshow
+
+- `aloe-vera.jpg` — Aloe Vera
+- `bee-propolis.jpg` — Bee Propolis
+- `bee-honey.jpg` — Bee Honey
+- `bee-pollen.jpg` — Bee Pollen
+- `royal-jelly.jpg` — Royal Jelly
+- `botanicals.jpg` — Botanical Extracts
+- `natural-wellness.jpg` — Natural Wellness
+
 ## About page
 
 - `about/distributor-portrait.jpg` — your own photo, used on the About page
